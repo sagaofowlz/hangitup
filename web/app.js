@@ -1,4 +1,8 @@
-if (window.location.hostname === 'hangitup.tech' || window.location.hostname === 'www.hangitup.tech') {
+if (
+  (window.location.hostname === 'hangitup.tech' || window.location.hostname === 'www.hangitup.tech')
+  && window.location.pathname !== '/home'
+  && window.location.pathname !== '/home.html'
+) {
   window.location.replace('/home');
 }
 
