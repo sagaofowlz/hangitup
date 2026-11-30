@@ -1,3 +1,7 @@
+if (window.location.hostname === 'hangitup.tech' || window.location.hostname === 'www.hangitup.tech') {
+  window.location.replace('/home');
+}
+
 const config = window.HANGITUP_CONFIG ?? {};
 const statusEl = document.querySelector('#status');
 const boardEl = document.querySelector('#notes');
@@ -69,6 +73,7 @@ if (!config.supabaseUrl || config.supabaseUrl.includes('your-project') || !confi
       tag.textContent = note.tag || 'random';
 
       const bumpWrap = document.createElement('div');
+      bumpWrap.className = 'bump-wrap';
       const bump = document.createElement('button');
       bump.className = 'bump';
       bump.type = 'button';
