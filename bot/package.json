@@ -1,0 +1,17 @@
+{
+  "name": "hangitup-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "register": "node src/deploy-commands.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bad-words": "^3.0.4",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}
