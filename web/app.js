@@ -1,9 +1,8 @@
 if (
   (window.location.hostname === 'hangitup.tech' || window.location.hostname === 'www.hangitup.tech')
-  && window.location.pathname !== '/home'
-  && window.location.pathname !== '/home.html'
+  && window.location.pathname !== '/homepage.html'
 ) {
-  window.location.replace('/home');
+  window.location.replace('/homepage.html');
 }
 
 const config = window.HANGITUP_CONFIG ?? {};
