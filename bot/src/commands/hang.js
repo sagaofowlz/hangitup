@@ -4,13 +4,13 @@ import { createClient } from '@supabase/supabase-js';
 import Filter from 'bad-words';
 
 // Make the bot independent of the directory from which npm is run.
-dotenv.config({ path: new URL('../../../.env', import.meta.url) });
+dotenv.config({ path: new URL('../../.env', import.meta.url) });
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
-  throw new Error('SUPABASE_URL and SUPABASE_KEY are required in the root .env file.');
+  throw new Error('SUPABASE_URL and SUPABASE_KEY are required in bot/.env or host environment variables.');
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey);

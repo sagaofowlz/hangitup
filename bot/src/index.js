@@ -2,11 +2,11 @@ import dotenv from 'dotenv';
 import { Client, Collection, Events, GatewayIntentBits } from 'discord.js';
 import { hangCommand } from './commands/hang.js';
 
-// Load secrets from the repository-root .env file.
-dotenv.config({ path: new URL('../../.env', import.meta.url) });
+// Load secrets from /bot/.env for local development. Hosted environments can provide vars directly.
+dotenv.config({ path: new URL('../.env', import.meta.url) });
 
 if (!process.env.DISCORD_TOKEN) {
-  throw new Error('DISCORD_TOKEN is missing. Copy .env.example to .env and add the bot token.');
+  throw new Error('DISCORD_TOKEN is missing. Add it to bot/.env or set it in the host environment.');
 }
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });

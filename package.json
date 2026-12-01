@@ -1,0 +1,11 @@
+{
+  "name": "hangitup",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install": "npm install --prefix bot",
+    "start": "npm start --prefix bot",
+    "register": "npm run register --prefix bot",
+    "dev": "npm run dev --prefix bot"
+  }
+}
