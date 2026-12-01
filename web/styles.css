@@ -28,6 +28,12 @@ body {
   border-bottom: 2px solid var(--ink);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .brand {
   color: var(--ink);
   text-decoration: none;
@@ -47,6 +53,48 @@ body {
   font-weight: 800;
   font-size: 14px;
   box-shadow: 3px 3px 0 var(--ink);
+}
+
+.room-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.room-switcher input {
+  width: 120px;
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0 12px;
+  background: white;
+  font: inherit;
+}
+
+.room-switcher button,
+.public-wall-button {
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: white;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.kofi-link {
+  color: #355a30;
+  border: 1.5px solid rgba(53, 90, 48, .6);
+  border-radius: 999px;
+  padding: 9px 12px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, .65);
 }
 
 .hero {
@@ -84,6 +132,12 @@ h1 {
 .search-wrap input { width: 100%; border: 0; outline: 0; font: inherit; background: transparent; }
 
 .status { text-align: center; min-height: 24px; color: #67645d; }
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  padding: 10px 24px 28px;
+}
 
 .board {
   max-width: 1120px;
@@ -157,7 +211,30 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) { .note { transition: none; } }
 @media (max-width: 600px) {
-  .topbar { height: 68px; }
+  .topbar {
+    height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+  .topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .room-switcher {
+    order: 1;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .room-switcher input {
+    width: 140px;
+  }
+  .kofi-link {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
   .discord-link { font-size: 12px; }
   .hero { padding-top: 44px; }
   h1 { letter-spacing: -2px; }

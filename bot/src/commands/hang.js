@@ -37,11 +37,20 @@ export const hangCommand = {
           { name: 'Hot Take', value: 'hot-take' },
           { name: 'Random', value: 'random' }
         )
+    )
+    .addStringOption((option) =>
+      option
+        .setName('room')
+        .setDescription('Optional room code (e.g. class7, friends)')
+        .setRequired(false)
+        .setMaxLength(24)
     ),
 
   async execute(interaction) {
     const message = interaction.options.getString('message', true).trim();
     const tag = interaction.options.getString('tag') ?? 'random';
+    const roomInput = interaction.options.getString('room');
+    const room = normalizeRoom(roomInput);
     const now = Date.now();
     const nextAllowedAt = messageCooldowns.get(interaction.user.id) ?? 0;
 
@@ -79,7 +88,7 @@ export const hangCommand = {
       const id = makeId();
       const { data, error } = await supabase
         .from('notes')
-        .insert({ id, message, tag, author: interaction.user.tag, bumps: 1, reports: 0 })
+        .insert({ id, message, tag, room, author: interaction.user.tag, bumps: 1, reports: 0 })
         .select()
         .single();
 
@@ -93,18 +102,21 @@ export const hangCommand = {
     if (!note) throw new Error('Could not generate a unique note ID.');
     messageCooldowns.set(interaction.user.id, now + COOLDOWN_MS);
 
-    const boardUrl = `https://hangar.hangitup.tech/${note.id}`;
+    const boardUrl = roomInput
+      ? `https://hangar.hangitup.tech/?room=${encodeURIComponent(room)}`
+      : `https://hangar.hangitup.tech/${note.id}`;
     const embed = new EmbedBuilder()
       .setColor(0x6c63ff)
       .setTitle('📌 Your note is hanging!')
       .setDescription(note.message)
       .addFields(
         { name: 'Tag', value: note.tag, inline: true },
+        { name: 'Room', value: note.room ?? room, inline: true },
         { name: 'ID', value: note.id, inline: true },
         { name: 'Bumps', value: String(note.bumps), inline: true }
       )
       .setURL(boardUrl)
-      .setFooter({ text: `Posted by ${note.author}` })
+      .setFooter({ text: `Posted by ${note.author} • Support HangItUp: https://ko-fi.com/sagaofowl` })
       .setTimestamp();
 
     await interaction.reply({
@@ -167,4 +179,17 @@ function normalizeForModeration(input) {
 function hasBlockedLink(input) {
   const linkPattern = /(https?:\/\/|www\.|discord\.gg\/|discord\.com\/invite\/|discordapp\.com\/invite\/|\b[a-z0-9-]+\.(com|net|org|gg|io|ru|xyz|co|me|ly|tv|app|dev|link|click|to|us|info|biz)\b)/i;
   return linkPattern.test(input);
+}
+
+function normalizeRoom(input) {
+  if (!input) return 'public';
+
+  const normalized = input
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 24);
+
+  return normalized || 'public';
 }

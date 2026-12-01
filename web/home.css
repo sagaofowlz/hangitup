@@ -20,6 +20,7 @@ body {
   height: 76px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 clamp(20px, 5vw, 72px);
   border-bottom: 2px solid var(--ink);
 }
@@ -33,6 +34,17 @@ body {
 }
 
 .brand span { color: var(--purple); }
+
+.kofi-link {
+  color: #355a30;
+  border: 1.5px solid rgba(53, 90, 48, .6);
+  border-radius: 999px;
+  padding: 9px 12px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, .65);
+}
 
 .home {
   min-height: calc(100vh - 76px);
@@ -105,8 +117,21 @@ h1 {
   text-underline-offset: 4px;
 }
 
+.home-footer {
+  display: flex;
+  justify-content: center;
+  padding: 0 24px 28px;
+}
+
 @media (max-width: 600px) {
-  .topbar { height: 68px; }
+  .topbar {
+    height: auto;
+    gap: 8px;
+    padding: 14px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .kofi-link { font-size: 12px; }
   h1 { letter-spacing: -2px; }
   .home { min-height: calc(100vh - 68px); padding-top: 64px; }
   .actions { flex-direction: column; }

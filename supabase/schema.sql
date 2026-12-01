@@ -3,6 +3,7 @@ create table if not exists public.notes (
   id text primary key,
   message text not null,
   tag text not null default 'random',
+  room text not null default 'public',
   author text not null,
   bumps integer not null default 1,
   reports integer not null default 0,
